@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>폐관 전야 — 혼자 모드</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Nanum+Myeongjo:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="cv"></canvas>
+      <div class="cross" id="cross"></div>
+      <div class="rt" id="rt">
+        <h2 id="rtN"></h2>
+        <small id="rtS"></small>
+      </div>
+      <div class="hud">
+        <div class="time" id="time">60:00</div>
+        <div class="grp" role="group" aria-label="도구 벨트">
+          <button class="tool" data-t="flash">
+            <b>1</b>
+            손전등
+          </button>
+          <button class="tool" data-t="uv">
+            <b>2</b>
+            UV
+          </button>
+          <button class="tool" data-t="mag">
+            <b>3</b>
+            돋보기
+          </button>
+          <button class="tool" data-t="steth">
+            <b>4</b>
+            청진기
+          </button>
+        </div>
+        <div class="grp" aria-label="손">
+          <button class="hand" id="h0">빈손</button>
+          <button class="hand" id="h1">빈손</button>
+        </div>
+        <span class="rec" id="rec"></span>
+        <span class="sp"></span>
+        <button class="hb" id="noteBtn">수첩</button>
+        <button class="hb" id="hintBtn">힌트 3</button>
+        <button class="hb" id="fsBtn" aria-label="전체 화면">⛶</button>
+      </div>
+      <div class="goal" id="goal"></div>
+      <canvas class="mm" id="mm" width="176" height="120"></canvas>
+      <div class="prompt" id="prompt"></div>
+      <div class="toast" id="toast"></div>
+      <div class="lock" id="lock" hidden>화면을 클릭하면 마우스로 둘러볼 수 있어요</div>
+      <div class="stick" id="stick"><i></i></div>
+      <div class="touchhint">왼쪽 끌기: 이동 · 오른쪽 끌기: 둘러보기</div>
+      <div class="pad">
+        <button id="bQ">놓기</button>
+        <button id="bE">조사</button>
+      </div>
+    </div>
+
+    <div class="ov on" id="start">
+      <div class="box">
+        <h2>폐관 전야</h2>
+        <div class="sub">시립 자연사박물관 · 혼자 모드</div>
+        <p>한 달 뒤 문을 닫는 박물관. 마지막 관람객이던 당신은 폐관 방송을 듣지 못했다.</p>
+        <p>
+          셔터가 모두 내려갔다. 천장 스피커가 말한다.
+          <br />
+          <b>"23시, 전시실 소독 가스를 분사합니다."</b>
+        </p>
+        <div class="ctl">
+          <b>마우스</b>
+          <span>둘러보기 (화면 클릭 후)</span>
+          <b>WASD</b>
+          <span>걷기</span>
+          <b>E · 클릭</b>
+          <span>가운데 점이 가리키는 것 조사</span>
+          <b>1 ~ 4</b>
+          <span>도구 바꾸기 (2초)</span>
+          <b>Q</b>
+          <span>내려놓기 · 수레 놓기</span>
+          <b>N · H</b>
+          <span>수첩 · 힌트</span>
+        </div>
+        <div class="acts2"><button class="pri" id="go">손전등을 켠다</button></div>
+      </div>
+    </div>
+    <div class="ov" id="modal">
+      <div class="box" role="dialog" aria-modal="true">
+        <h2 id="mT"></h2>
+        <div id="mB"></div>
+        <div class="acts2" id="mA"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

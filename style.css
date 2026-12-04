@@ -1,0 +1,605 @@
+/* ==========================================================
+   폐관 전야 — 스타일
+   ========================================================== */
+
+/* 디자인 메모
+   VOICE: 폐관한 밤의 박물관, 숨죽인 긴장
+   IDEA: 손전등을 든 채 1인칭으로 걷는 어두운 전시관
+   PICTURE: 화면 전체가 게임 — 픽셀 질감의 1인칭 시야
+   COLOUR/TYPE: 심야 검정 + 황동 + 비상구 초록, 나눔명조 제목 / Plex Sans KR
+   LAYOUT: 꽉 찬 시야 위에 목표·미니맵·HUD가 떠 있음 */
+/* ---------- 기본 ---------- */
+:root {
+  color-scheme: dark;
+  --panel: rgba(10, 16, 18, 0.8);
+  --line: rgba(140, 160, 150, 0.28);
+  --ink: #e7ece8;
+  --dim: #9aaba6;
+  --brass: #d6a948;
+  --exit: #3fe08a;
+  --uv: #a77bff;
+  --warn: #ff6b5a;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: #000;
+  color: var(--ink);
+  font:
+    16px/1.55 'IBM Plex Sans KR',
+    system-ui,
+    sans-serif;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+h1,
+h2 {
+  font-family: 'Nanum Myeongjo', serif;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- 게임 화면 · HUD · 터치 조작 ---------- */
+#stage {
+  position: fixed;
+  inset: 0;
+  background: #000;
+}
+#cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  touch-action: none;
+  cursor: crosshair;
+}
+.cross {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: rgba(255, 240, 200, 0.7);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  transition: transform 0.15s;
+}
+.cross.on {
+  transform: scale(2.2);
+  background: var(--brass);
+}
+.hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: calc(8px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 16px
+    max(10px, env(safe-area-inset-left));
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+.hud > * {
+  pointer-events: auto;
+}
+.time {
+  font: 600 24px/1 'IBM Plex Sans KR';
+  font-variant-numeric: tabular-nums;
+  color: var(--exit);
+  text-shadow: 0 0 12px rgba(63, 224, 138, 0.5);
+  min-width: 78px;
+}
+.time.low {
+  color: var(--warn);
+  text-shadow: 0 0 12px rgba(255, 107, 90, 0.6);
+}
+.grp {
+  display: flex;
+  gap: 4px;
+}
+.tool,
+.hand,
+.hb {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.tool b {
+  color: var(--dim);
+  font-weight: 400;
+  margin-right: 4px;
+}
+.tool[aria-pressed='true'] {
+  border-color: var(--brass);
+  background: rgba(60, 46, 14, 0.9);
+  color: #ffe3a1;
+}
+.tool.sw {
+  border-color: var(--uv);
+  animation: blink 0.35s infinite alternate;
+}
+@keyframes blink {
+  to {
+    opacity: 0.4;
+  }
+}
+.hand {
+  min-width: 84px;
+  color: var(--dim);
+  text-align: left;
+}
+.hand.full {
+  color: var(--ink);
+  border-color: rgba(214, 169, 72, 0.55);
+}
+.sp {
+  flex: 1;
+}
+.rec {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--warn);
+}
+.goal {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  top: calc(64px + env(safe-area-inset-top));
+  width: min(300px, 62vw);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brass);
+  border-radius: 8px;
+  padding: 9px 12px;
+  pointer-events: none;
+}
+.goal b {
+  display: block;
+  font-size: 12px;
+  color: var(--brass);
+  font-weight: 600;
+}
+.goal div {
+  font-size: 15px;
+  line-height: 1.35;
+}
+.goal ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--dim);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 8px;
+}
+.goal li.ok {
+  color: var(--exit);
+}
+.goal small {
+  display: block;
+  color: var(--dim);
+  font-size: 13px;
+  margin-top: 3px;
+}
+.mm {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  width: 176px;
+  aspect-ratio: 44/30;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.prompt {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 26px);
+  transform: translateX(-50%);
+  background: rgba(10, 14, 15, 0.85);
+  border: 1px solid var(--brass);
+  color: #ffe3a1;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 15px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.prompt:empty {
+  display: none;
+}
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(620px, 92%);
+  background: rgba(6, 10, 11, 0.85);
+  border-left: 3px solid var(--exit);
+  padding: 10px 14px;
+  font-size: 16px;
+  border-radius: 6px;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  text-align: left;
+}
+.toast:empty {
+  opacity: 0;
+}
+.toast.think {
+  border-left-color: #8fa79f;
+  font-family: 'Nanum Myeongjo', serif;
+  font-size: 17px;
+  color: #d8dfda;
+}
+.rt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24%;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.rt.on {
+  opacity: 1;
+}
+.rt h2 {
+  font-size: clamp(32px, 6vw, 58px);
+  color: #f2e2b8;
+  text-shadow: 0 2px 30px #000;
+}
+.rt small {
+  display: block;
+  color: var(--dim);
+  letter-spacing: 0.08em;
+  margin-top: 6px;
+  font-size: 15px;
+}
+.lock {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid var(--line);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  color: var(--dim);
+  pointer-events: none;
+}
+.lock[hidden] {
+  display: none;
+}
+.pad {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: none;
+  gap: 10px;
+  align-items: flex-end;
+  padding: 0 max(14px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) 0;
+  pointer-events: none;
+}
+.pad button {
+  pointer-events: auto;
+  border: 1px solid var(--line);
+  background: rgba(12, 20, 22, 0.55);
+  border-radius: 50%;
+  width: 66px;
+  height: 66px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #cfd8d4;
+  touch-action: none;
+}
+.pad #bE {
+  width: 82px;
+  height: 82px;
+  border-color: var(--brass);
+  color: #ffe3a1;
+}
+.stick {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  margin: -55px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  display: none;
+}
+.stick i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+.touchhint {
+  position: absolute;
+  left: 16px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  font-size: 13px;
+  color: var(--dim);
+  display: none;
+  pointer-events: none;
+}
+@media (pointer: coarse) {
+  .pad {
+    display: flex;
+  }
+  .touchhint {
+    display: block;
+  }
+  .mm {
+    top: calc(118px + env(safe-area-inset-top));
+    bottom: auto;
+    width: 132px;
+  }
+  .toast {
+    bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+  .lock {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .tool b {
+    display: none;
+  }
+  .tool,
+  .hand,
+  .hb {
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+  .hand {
+    min-width: 64px;
+  }
+  .time {
+    font-size: 20px;
+    min-width: 62px;
+  }
+  .goal {
+    top: calc(112px + env(safe-area-inset-top));
+  }
+}
+
+/* ---------- 모달 · 시작 화면 ---------- */
+.ov {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 4, 5, 0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.ov.on {
+  display: flex;
+}
+.box {
+  background: #0e171a;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 24px 24px 18px;
+  box-shadow: 0 20px 80px #000;
+}
+.box h2 {
+  font-size: 28px;
+  color: var(--brass);
+  margin-bottom: 12px;
+}
+.box p {
+  margin: 0 0 10px;
+}
+.acts2 {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.acts2 button {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #0a1214;
+}
+.acts2 button.pri {
+  background: var(--brass);
+  color: #1b1404;
+  border-color: var(--brass);
+  font-weight: 600;
+}
+.note-txt {
+  background: #e9e2cc;
+  color: #2b241a;
+  border-radius: 6px;
+  padding: 14px 16px;
+  font-size: 16px;
+  white-space: pre-line;
+  font-family: 'Nanum Myeongjo', serif;
+  box-shadow: inset 0 0 30px rgba(120, 90, 40, 0.25);
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+.keys button {
+  min-height: 50px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #0a1214;
+  font-size: 20px;
+}
+.disp {
+  font: 600 36px/1 'IBM Plex Sans KR';
+  letter-spacing: 0.4em;
+  text-align: center;
+  padding: 12px;
+  background: #030606;
+  border-radius: 8px;
+  color: var(--exit);
+  font-variant-numeric: tabular-nums;
+}
+.log {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: grid;
+  gap: 8px;
+}
+.log li {
+  background: #0a1214;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+.log b {
+  color: var(--brass);
+  display: block;
+  font-size: 13px;
+}
+textarea {
+  width: 100%;
+  min-height: 90px;
+  font:
+    16px/1.5 'IBM Plex Sans KR',
+    sans-serif;
+  background: #0a1214;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  margin: 12px 0;
+}
+.stats dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stats dt {
+  color: var(--dim);
+}
+.title {
+  font:
+    800 22px/1.2 'Nanum Myeongjo',
+    serif;
+  color: var(--exit);
+  margin: 6px 0 4px;
+}
+.sample {
+  font-size: 13px;
+  color: var(--dim);
+}
+#start {
+  background: radial-gradient(ellipse at 50% 40%, rgba(30, 50, 45, 0.5), rgba(0, 0, 0, 0.94));
+}
+#start .box {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  text-align: center;
+}
+#start h2 {
+  font-size: clamp(44px, 9vw, 76px);
+  color: #f2e2b8;
+  text-shadow: 0 0 40px rgba(214, 169, 72, 0.35);
+}
+#start .sub {
+  color: var(--dim);
+  margin: 8px 0 22px;
+}
+#start p {
+  max-width: 30em;
+  margin: 0 auto 12px;
+  font-family: 'Nanum Myeongjo', serif;
+  font-size: 18px;
+  color: #d8dfda;
+}
+#start .ctl {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  gap: 4px 14px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--dim);
+  margin-top: 10px;
+}
+#start .ctl b {
+  color: var(--ink);
+  font-weight: 600;
+}
+#start .acts2 {
+  justify-content: center;
+  margin-top: 24px;
+}
+#start .pri {
+  font-size: 18px;
+  padding: 0 28px;
+  min-height: 52px;
+}
